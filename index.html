@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Julien Moreau – Stratégie & Innovation · Consultant indépendant</title>
+  <meta name="description" content="Julien Moreau, consultant en stratégie et innovation. Accompagnement des dirigeants pour piloter la transformation et la croissance. Paris & Lyon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #F7F6F4;
+      --ink: #1A1A1A;
+      --blue: #2A4B7C;
+      --gold: #C89F5C;
+      --muted: #6B6560;
+      --border: #E3DDD6;
+      --white: #FFFFFF;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* Barre de progression */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--gold));
+      z-index: 999;
+      transition: width 0.1s linear;
+      width: 0%;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(247, 246, 244, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 40px;
+      height: 40px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .nav-sub {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--border);
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      background: var(--blue);
+      color: #fff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      nav {
+        padding: 1rem;
+      }
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 2.5rem;
+      gap: 4rem;
+      position: relative;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--blue);
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 450px;
+      font-weight: 300;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(42, 75, 124, 0.2);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 0.8rem 1.8rem;
+      border-radius: 4px;
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .hero-visual .main-photo {
+      height: 400px;
+      background: var(--border);
+    }
+
+    .hero-visual .secondary-photo {
+      height: 150px;
+      background: var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 4rem 1.5rem 3rem;
+        min-height: auto;
+      }
+      .hero-visual .main-photo {
+        height: 250px;
+      }
+    }
+
+    /* Bande chiffres */
+    .stats-band {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 500;
+      color: var(--blue);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* Sections communes */
+    .section-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem;
+    }
+
+    .eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    .rule {
+      width: 40px;
+      height: 1.5px;
+      background: var(--gold);
+      margin: 1.2rem 0 2.5rem;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 2rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 2rem 1.5rem;
+      transition: background 0.25s;
+    }
+
+    .service-card:hover {
+      background: var(--bg);
+    }
+
+    .service-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .service-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Méthode */
+    .method-section {
+      background: var(--white);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .method-step {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 500;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .step-title {
+      font-weight: 600;
+      margin: 0.8rem 0 0.3rem;
+    }
+
+    .step-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 700px) {
+      .method-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Réalisations */
+    .real-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .real-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      background: var(--white);
+      transition: all 0.3s;
+    }
+
+    .real-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(42, 75, 124, 0.06);
+    }
+
+    .real-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.6rem;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+    }
+
+    .real-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .real-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 700px) {
+      .real-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Témoignages */
+    .testimonial-section {
+      background: var(--white);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .testi-card {
+      background: var(--bg);
+      padding: 2rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .testi-stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .testi-card blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.98rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .testi-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--blue);
+      opacity: 0.3;
+      flex-shrink: 0;
+    }
+
+    .testi-name {
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .testi-role {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Contact */
+    .contact-section {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .contact-section .section-title {
+      color: #fff;
+    }
+
+    .contact-section .section-sub {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .contact-infos {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 4px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.2s;
+    }
+
+    .contact-item:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .contact-item .icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item .label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.3);
+      display: block;
+    }
+
+    .contact-item .value {
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .contact-form {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
+      padding: 2rem;
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-group label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.85rem;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    .form-group select option {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-submit {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      font-family: 'Inter', sans-serif;
+      width: 100%;
+    }
+
+    .form-submit:hover {
+      opacity: 0.9;
+    }
+
+    .form-success {
+      display: none;
+      background: rgba(76, 175, 80, 0.1);
+      border: 1px solid rgba(76, 175, 80, 0.3);
+      border-radius: 4px;
+      padding: 0.8rem;
+      font-size: 0.82rem;
+      color: #4CAF50;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      padding: 2rem 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    footer span {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 0.7rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-l {
+      opacity: 0;
+      transform: translateX(-24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal-l.in {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-r {
+      opacity: 0;
+      transform: translateX(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal-r.in {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barre progression -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-mark">JM</div>
+      <div class="nav-logo-text">
+        <span class="nav-name">Julien Moreau</span>
+        <span class="nav-sub">Stratégie &amp; Innovation</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#method">Méthode</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">📞 Demander un devis</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Consultant indépendant</div>
+      <h1>Construisons ensemble <br>la <em>stratégie</em> de demain</h1>
+      <p class="hero-desc">J’accompagne les dirigeants de PME dans la définition de leur feuille de route, l’innovation produit et la transformation organisationnelle. 12 ans d’expérience, 4 pays.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Échanger sur votre projet</a>
+        <a href="#method" class="btn-outline">Découvrir ma méthode</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="main-photo" src="#" alt="Julien Moreau consultant" onerror="this.style.background='#D9D2CC'; this.style.height='400px'; this.style.borderRadius='6px'">
+      <img class="secondary-photo" src="#" alt="Atelier de stratégie" onerror="this.style.background='#E3DDD6'; this.style.height='150px'; this.style.borderRadius='6px'">
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-band">
+    <div class="stat-item"><div class="stat-number">12</div><div class="stat-label">Ans d'expérience</div></div>
+    <div class="stat-item"><div class="stat-number">80+</div><div class="stat-label">Missions réalisées</div></div>
+    <div class="stat-item"><div class="stat-number">4</div><div class="stat-label">Pays d'intervention</div></div>
+    <div class="stat-item"><div class="stat-number">97%</div><div class="stat-label">Clients satisfaits</div></div>
+  </div>
+
+  <!-- Services -->
+  <section class="section-wrap" id="services">
+    <div class="eyebrow reveal">Ce que je propose</div>
+    <h2 class="section-title reveal">Des services sur mesure</h2>
+    <p class="section-sub reveal">Chaque accompagnement est adapté à votre contexte, votre secteur et votre culture d’entreprise.</p>
+    <div class="rule reveal"></div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">📊</span>
+        <h3>Stratégie d'entreprise</h3>
+        <p>Diagnostic complet, définition du plan stratégique, mise en œuvre opérationnelle et pilotage.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">💡</span>
+        <h3>Innovation produit</h3>
+        <p>Design thinking, ateliers de créativité, cadrage de nouveaux services ou produits, tests utilisateurs.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🔄</span>
+        <h3>Transformation organisationnelle</h3>
+        <p>Accompagnement au changement, refonte des process, agilité, management participatif.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🎓</span>
+        <h3>Formation des équipes</h3>
+        <p>Modules sur mesure : stratégie, innovation, gestion de projet, prise de décision.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Méthode -->
+  <section class="method-section section-wrap" id="method">
+    <div class="eyebrow reveal">Ma méthode</div>
+    <h2 class="section-title reveal">4 étapes pour réussir</h2>
+    <p class="section-sub reveal">Un processus itératif, co-construit avec vos équipes, pour des résultats durables.</p>
+    <div class="rule reveal"></div>
+    <div class="method-grid">
+      <div class="method-step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Diagnostic</div>
+        <div class="step-desc">Analyse des forces, faiblesses et opportunités — entretiens, données, benchmark.</div>
+      </div>
+      <div class="method-step reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">Co-construction</div>
+        <div class="step-desc">Ateliers collaboratifs pour définir la vision, les axes stratégiques et les priorités.</div>
+      </div>
+      <div class="method-step reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">Expérimentation</div>
+        <div class="step-desc">Tests rapides, prototypes, ajustements en conditions réelles avec vos équipes.</div>
+      </div>
+      <div class="method-step reveal">
+        <div class="step-num">04</div>
+        <div class="step-title">Passage à l'échelle</div>
+        <div class="step-desc">Déploiement, suivi, formation et pilotage de la performance.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Réalisations -->
+  <section class="section-wrap" id="realisations">
+    <div class="eyebrow reveal">Études de cas</div>
+    <h2 class="section-title reveal">Quelques projets récents</h2>
+    <p class="section-sub reveal">Des accompagnements concrets dans des secteurs variés.</p>
+    <div class="rule reveal"></div>
+    <div class="real-grid">
+      <div class="real-card reveal">
+        <span class="real-tag">Industrie</span>
+        <h3>Refonte stratégique d'une ETI</h3>
+        <p>Accompagnement du comité de direction dans la redéfinition du plan à 5 ans, avec un nouveau positionnement marché et un plan d'innovation.</p>
+      </div>
+      <div class="real-card reveal">
+        <span class="real-tag">Tech / SaaS</span>
+        <h3>Lancement d'une nouvelle offre</h3>
+        <p>Design thinking, prototypage et tests utilisateurs pour le lancement d'une plateforme B2B. Accélération du time-to-market.</p>
+      </div>
+      <div class="real-card reveal">
+        <span class="real-tag">Services</span>
+        <h3>Transformation organisationnelle</h3>
+        <p>Passage d'une structure pyramidale à une organisation agile. Formation des managers et mise en place de rituels de pilotage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section class="testimonial-section section-wrap" id="temoignages">
+    <div class="eyebrow reveal">Ils me font confiance</div>
+    <h2 class="section-title reveal">Ce que disent mes clients</h2>
+    <div class="rule reveal"></div>
+    <div class="testimonial-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Julien a su challenger nos certitudes avec une approche pragmatique et bienveillante. La feuille de route qu'il nous a co-construite est opérationnelle dès le premier mois."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar"></div>
+          <div>
+            <div class="testi-name">Sophie L.</div>
+            <div class="testi-role">Directrice Générale, Groupe Avenir</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Un véritable partenaire stratégique. Julien a une capacité rare à simplifier la complexité et à fédérer les équipes autour d'une vision commune."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar"></div>
+          <div>
+            <div class="testi-name">Marc D.</div>
+            <div class="testi-role">CEO, Innovatech</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"La formation que Julien a animée auprès de nos managers a été un déclic. Les méthodes sont concrètes, les résultats visibles en quelques semaines."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar"></div>
+          <div>
+            <div class="testi-name">Claire R.</div>
+            <div class="testi-role">DRH, Cabinet Harmonia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact-section section-wrap" id="contact">
+    <div class="eyebrow reveal">Prenons contact</div>
+    <h2 class="section-title reveal">Un projet, une question ?<br>Parlons-en.</h2>
+    <p class="section-sub reveal">Je réponds personnellement sous 24h pour un premier échange sans engagement.</p>
+    <div class="rule reveal"></div>
+    <div class="contact-grid">
+      <div class="contact-infos">
+        <a href="tel:0612345678" class="contact-item">
+          <span class="icon">📞</span>
+          <div>
+            <span class="label">Téléphone direct</span>
+            <span class="value">06 12 34 56 78</span>
+          </div>
+        </a>
+        <a href="mailto:julien@strategie-innovation.fr" class="contact-item">
+          <span class="icon">✉️</span>
+          <div>
+            <span class="label">Email</span>
+            <span class="value">julien@strategie-innovation.fr</span>
+          </div>
+        </a>
+        <div class="contact-item" style="cursor:default">
+          <span class="icon">📍</span>
+          <div>
+            <span class="label">Bureau</span>
+            <span class="value">Paris 10e · Télétravail possible</span>
+          </div>
+        </div>
+        <div class="contact-item" style="cursor:default">
+          <span class="icon">🕐</span>
+          <div>
+            <span class="label">Disponibilités</span>
+            <span class="value">Lun–Ven 9h–18h</span>
+          </div>
+        </div>
+        <div style="margin-top: 1rem; padding: 1.2rem; border: 1px solid rgba(255,255,255,0.08); border-radius: 4px;">
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.6;">
+            <strong style="color: #fff;">Certifications</strong> · Design Thinking (Stanford), Agile Coach, Prince2.
+          </p>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-title">Demande de devis gratuit</div>
+        <form id="contact-form" action="https://formspree.io/f/votre-form-id" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Prénom *</label>
+              <input type="text" name="prenom" placeholder="Votre prénom" required>
+            </div>
+            <div class="form-group">
+              <label>Nom *</label>
+              <input type="text" name="nom" placeholder="Votre nom" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" name="email" placeholder="votre@email.fr" required>
+            </div>
+            <div class="form-group">
+              <label>Téléphone</label>
+              <input type="tel" name="telephone" placeholder="06 XX XX XX XX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Type de projet *</label>
+            <select name="projet" required>
+              <option value="">Choisissez...</option>
+              <option>Stratégie d'entreprise</option>
+              <option>Innovation produit / service</option>
+              <option>Transformation organisationnelle</option>
+              <option>Formation des équipes</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Votre message *</label>
+            <textarea name="message" placeholder="Décrivez votre contexte, vos enjeux et vos attentes..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Envoyer la demande →</button>
+          <div class="form-success" id="form-ok">✅ Message bien reçu ! Je vous réponds dans les 24h.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <p><span>Julien Moreau</span> · Stratégie &amp; Innovation · Consultant indépendant</p>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#method">Méthode</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p>© 2025 · Mentions légales</p>
+    </div>
+  </footer>
+
+  <script>
+    // Barre de progression
+    const progress = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+      progress.style.width = Math.min(pct, 100) + '%';
+    }, { passive: true });
+
+    // Animations au scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('in'), i * 70);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el => observer.observe(el));
+
+    // Formulaire
+    const form = document.getElementById('contact-form');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('.form-submit');
+        const original = btn.textContent;
+        btn.textContent = 'Envoi en cours...';
+        btn.disabled = true;
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            document.getElementById('form-ok').style.display = 'block';
+            form.reset();
+            btn.textContent = 'Envoyé !';
+          } else {
+            btn.textContent = 'Réessayer';
+            btn.disabled = false;
+          }
+        } catch {
+          btn.textContent = 'Réessayer';
+          btn.disabled = false;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
